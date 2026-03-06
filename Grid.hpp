@@ -1,5 +1,7 @@
 #pragma once
 
+#include <random>
+
 #include "Cell.cpp"
 #include "raylib.h"
 
@@ -16,7 +18,7 @@ struct Grid
     Cell* GetCell(int x, int y);
     void SetCell(int x, int y, bool alive);
     [[nodiscard]] bool IsInBounds(int x, int y) const;
-    void FillRandom();
+    void RandomFill(float factor);
 
     explicit Grid()
     {
@@ -132,13 +134,17 @@ bool Grid<height, width, cellSize>::IsInBounds(const int x, const int y) const
 }
 
 template<int height, int width, int cellSize>
-void Grid<height, width, cellSize>::FillRandom()
+void Grid<height, width, cellSize>::RandomFill(const float factor)
 {
+    static std::random_device rd;
+    static std::mt19937 gen(rd());
+    static std::uniform_real_distribution<> dis(0, 1);
+
     for(int y = 0; y < HeightCount; y++)
     {
         for (int x = 0; x < WidthCount; x++)
         {
-            GetCell(x, y)->Alive = GetRandomValue(0, 6) == 4;
+            GetCell(x, y)->Alive = dis(gen) <= factor;
         }
     }
 }

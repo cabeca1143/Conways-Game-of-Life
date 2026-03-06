@@ -15,7 +15,7 @@ Grid grid = Grid<ScreenWidth, ScreenHeight, CellSize>();
 
 int main()
 {
-    grid.FillRandom();
+    grid.RandomFill(0.25);
 
     InitWindow(ScreenWidth, ScreenHeight, "Game of Life");
     SetTargetFPS(FPS);
